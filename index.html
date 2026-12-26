@@ -1,0 +1,354 @@
+html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Öz Isıtma Servis">
+<title>Öz Isıtma Sistemleri — Kombi Arıza & Servis</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--inp:#222630;--pri:#ff7a00;--txt:#f3f4f6;--mut:#9ca3af;--brd:#2e3440;--suc:#10b981;--dng:#ef4444;--inf:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);padding-bottom:85px;line-height:1.45}
+header{background:#000;padding:13px 16px;border-bottom:2px solid var(--pri);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.brand-box{display:flex;align-items:center;gap:10px}
+.brand-title h1{font-size:16px;font-weight:800;color:var(--pri);line-height:1.1}
+.brand-title span{font-size:10px;color:#fff;font-weight:600;letter-spacing:1px;display:block}
+.contact-badge{text-align:right;font-size:11px;color:var(--mut)}
+.contact-badge strong{display:block;color:#fff;font-size:12px}
+.container{max-width:800px;margin:0 auto;padding:14px}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:14px;margin-bottom:14px}
+.card-h{font-size:15px;font-weight:700;color:var(--pri);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--brd);padding-bottom:8px;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr .8fr;gap:8px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:480px){.g3{grid-template-columns:1fr}}
+label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:4px;font-weight:600}
+select,input,textarea{width:100%;background:var(--inp);border:1px solid var(--brd);color:#fff;padding:10px 12px;border-radius:10px;font-size:14px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;width:100%}
+.btn-p{background:var(--pri);color:#000}.btn-o{background:transparent;border:1px solid var(--pri);color:var(--pri)}.btn-s{background:var(--suc);color:#fff}.btn-i{background:var(--inf);color:#fff}.btn-d{background:var(--dng);color:#fff}
+.btn-sm{padding:6px 10px;font-size:12px;width:auto}
+.banner{background:rgba(255,122,0,.1);border:1px solid rgba(255,122,0,.3);border-radius:10px;padding:10px;margin-bottom:12px;font-size:12.5px}
+.banner strong{color:var(--pri)}
+.f-item{background:var(--inp);border:1px solid var(--brd);border-left:4px solid var(--dng);border-radius:10px;padding:12px;margin-bottom:12px}
+.f-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.f-code{font-size:16px;font-weight:800;color:#ff6b6b}
+.f-tag{font-size:10px;background:rgba(239,68,68,.15);color:#fca5a5;padding:3px 8px;border-radius:6px;font-weight:700}
+.f-desc{font-size:13.5px;color:#fff;font-weight:600;margin-bottom:8px}
+.sol-box{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:10px}
+.sol-t{font-size:12px;font-weight:800;color:#34d399;margin-bottom:5px}
+.sol-steps{padding-left:18px;font-size:12.5px;color:#d1fae5}.sol-steps li{margin-bottom:4px}
+.meas{margin-top:7px;padding-top:6px;border-top:1px dashed rgba(52,211,153,.3);font-size:11.5px;color:#93c5fd}
+.p-guide{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:12px}
+.p-guide h4{color:#38bdf8;font-size:13px;margin-bottom:5px}.p-guide p{font-size:12.5px;color:#e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--brd)}
+th{color:var(--pri);background:rgba(0,0,0,.2)}
+.c-card{background:var(--inp);border:1px solid var(--brd);border-radius:12px;padding:13px;margin-bottom:12px}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.h-item{background:var(--card);padding:9px;border-radius:8px;margin-top:7px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#14171f;border-top:1px solid var(--brd);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px 18px;z-index:200}
+.nav-b{background:none;border:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;cursor:pointer}
+.nav-b.active{color:var(--pri)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;padding:16px;overflow-y:auto;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.m-box{background:var(--card);border:1px solid var(--pri);border-radius:14px;width:100%;max-width:480px;padding:16px}
+#print-area{display:none}
+@media print{body *{visibility:hidden}#print-area,#print-area *{visibility:visible}#print-area{display:block!important;position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#000!important;padding:20px}.pdf-h{display:flex;justify-content:space-between;border-bottom:3px solid #ff7a00;padding-bottom:12px;margin-bottom:16px}.pdf-b{border:1px solid #ccc;border-radius:8px;padding:12px;margin-bottom:14px}.pdf-r{display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px}.pdf-tot{font-size:18px;font-weight:800;text-align:right;margin-top:12px;padding-top:8px;border-top:2px solid #000}.pdf-f{margin-top:35px;display:flex;justify-content:space-between;font-size:12px;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-box">
+    <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+      <rect x="28" y="15" width="38" height="38" transform="rotate(45 47 34)" stroke="#FFF" stroke-width="9"/>
+      <path d="M53 32L77 56L53 80L36 63" stroke="#FF7A00" stroke-width="9" stroke-linecap="square"/>
+    </svg>
+    <div class="brand-title"><h1>ÖZ ISITMA</h1><span>SİSTEMLERİ</span></div>
+  </div>
+  <div class="contact-badge"><strong>İhsan Öz</strong>0505 944 0442</div>
+</header>
+
+<div class="container">
+  <div id="t-ariza" class="tab active">
+    <div class="card">
+      <div class="card-h"><span>🔍 Arıza Kodları & Çözüm</span><button class="btn btn-o btn-sm" onclick="openCF()">+ Çözüm Ekle</button></div>
+      <div class="g3">
+        <div><label>Marka</label><select id="f-b" onchange="updM('f')"></select></div>
+        <div><label>Model</label><select id="f-m" onchange="updK('f')"></select></div>
+        <div><label>kW</label><select id="f-k" onchange="renF()"></select></div>
+      </div>
+      <div style="margin-bottom:10px"><input type="text" id="f-q" placeholder="Arıza kodu veya kelime ara (E01, F28, basınç)..." oninput="renF()"></div>
+      <div id="f-spec" class="banner"></div>
+      <div id="f-res"></div>
+    </div>
+  </div>
+
+  <div id="t-param" class="tab">
+    <div class="card">
+      <div class="card-h"><span>⚙️ Servis Parametreleri</span></div>
+      <div class="g3">
+        <div><label>Marka</label><select id="p-b" onchange="updM('p')"></select></div>
+        <div><label>Model</label><select id="p-m" onchange="updK('p')"></select></div>
+        <div><label>kW</label><select id="p-k" onchange="renP()"></select></div>
+      </div>
+      <div id="p-guide" class="p-guide"></div>
+      <div id="p-tbl"></div>
+    </div>
+  </div>
+
+  <div id="t-musteri" class="tab">
+    <div class="card">
+      <div class="card-h"><span>👤 Müşteri & Servis</span><button class="btn btn-p btn-sm" onclick="openNC()">+ Yeni Müşteri</button></div>
+      <div style="margin-bottom:10px"><input type="text" id="c-q" placeholder="Müşteri adı, telefon veya marka ara..." oninput="renC()"></div>
+      <div id="c-list"></div>
+    </div>
+  </div>
+
+  <div id="t-yedek" class="tab">
+    <div class="card">
+      <div class="card-h"><span>📊 Servis Özeti</span></div>
+      <div class="g2">
+        <div style="background:var(--inp);padding:12px;border-radius:10px;text-align:center"><div style="font-size:12px;color:var(--mut)">Müşteri</div><div id="st-c" style="font-size:22px;font-weight:800;color:var(--pri)">0</div></div>
+        <div style="background:var(--inp);padding:12px;border-radius:10px;text-align:center"><div style="font-size:12px;color:var(--mut)">Toplam İşlem</div><div id="st-t" style="font-size:22px;font-weight:800;color:var(--suc)">0 ₺</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><span>💾 Yedek Al & Yükle</span></div>
+      <p style="font-size:12.5px;color:var(--mut);margin-bottom:12px">Verileriniz telefon hafızasında saklanır. Düzenli olarak yedeğinizi indirip iCloud veya WhatsApp'a kaydedin.</p>
+      <button class="btn btn-s" style="margin-bottom:10px" onclick="expB()">⬇️ Yedeği İndir</button>
+      <label class="btn btn-o" style="cursor:pointer">⬆️ Yedekten Geri Yükle<input type="file" accept=".json" style="display:none" onchange="impB(event)"></label>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button class="nav-b active" onclick="swTab('ariza',this)"><span style="font-size:19px">⚠️</span><span>Arıza & Çözüm</span></button>
+  <button class="nav-b" onclick="swTab('param',this)"><span style="font-size:19px">⚙️</span><span>Parametreler</span></button>
+  <button class="nav-b" onclick="swTab('musteri',this)"><span style="font-size:19px">📋</span><span>Müşteriler</span></button>
+  <button class="nav-b" onclick="swTab('yedek',this)"><span style="font-size:19px">💾</span><span>Yedek / Özet</span></button>
+</nav>
+
+<div id="mod-f" class="modal"><div class="m-box">
+Kodu dikkatli kullanın.
+➕ Özel Arıza & Çözüm Ekle✕
+
+
+Arıza Kodu *
+KategoriAteşleme / GazSirkülasyon / IsınmaSensör / NTCBaca / FanElektronik Kart
+
+Arıza Tanımı *
+Çözüm Adımları (Her satıra 1 adım) *
+Ölçüm / Parça Notu
+Çözümü Kaydet
+Yeni Müşteri & Servis✕
+
+Ad Soyad *
+Telefon *
+
+Adres
+
+Marka
+Model
+kW
+
+
+İşlemPeriyodik Kombi BakımıArıza OnarımıPetek Temizliği + BakımParça DeğişimiMontaj / İlk Çalıştırma
+Ücret (TL) *
+
+Yapılan İşlemler / Not
+Kaydet
+Yeni İşlem Ekle✕
+
+
+Tarih
+İşlemPeriyodik Kombi BakımıArıza OnarımıPetek Temizliği + BakımParça Değişimi
+
+Ücret (TL) *
+Yapılan İşlem Detayı
+İşlemi Kaydet
+const DB={
+"E.C.A.":{
+"Proteus Premix":{
+kws:["24 kW","28 kW","30 kW","35 kW","42 kW"],
+sp:{"24 kW":"4.8-24 kW | Gaz: 2.54 m³/h | Fan: 5800 rpm","28 kW":"5.8-28 kW | Gaz: 2.96 m³/h | Fan: 6100 rpm","30 kW":"6.2-30 kW | Gaz: 3.17 m³/h | Fan: 6300 rpm","35 kW":"7.0-35 kW | Gaz: 3.70 m³/h | Fan: 6600 rpm","42 kW":"8.5-42 kW | Gaz: 4.44 m³/h | Fan: 6900 rpm"},
+pe:"Cihaz açıkken 'R' (Reset) ve 'Mode' tuşlarına 5 sn basılı tutun. Şifre ekranında '+'/'-' ile '12' veya '96' seçip 'Mode' tuşuna basın.",
+pa:[{c:"P01",n:"Max Kalorifer Gücü",v:"%50 - %100"},{c:"P02",n:"Min Ateşleme Gücü",v:"%0 - %50 (Fab: %15)"},{c:"P03",n:"Sistem Tipi",v:"0: Radyatör (80°C) | 1: Yerden (45°C)"},{c:"P04",n:"Pompa Modu",v:"0: Modülasyon | 1: Sürekli | 2: Eco"}],
+fl:[
+{c:"E01",t:"Ateşleme",d:"Başarısız ateşleme / Alev algılanmadı.",s:["Gaz vanasını ve giriş basıncını (21 mbar) kontrol edin.","Yoğuşma sifonu tıkalıysa söküp temizleyin.","Ateşleme ve iyonizasyon elektrodunu temizleyin.","Gaz valfi bobinlerini ve kart ateşleme çıkışını ölçün."],m:"İyonizasyon akımı min 1.5 µA olmalıdır."},
+{c:"E02",t:"Aşırı Isınma",d:"Limit termostat (95°C) attı.",s:["Kalorifer gidiş-dönüş vanalarını ve dönüş filtresini kontrol edin.","Pompa rotor sıkışmasını ve 3 yollu vana motorunu kontrol edin.","Ana eşanjörde kireç tıkanıklığı varsa yıkayın."],m:"Limit termostat oda sıcaklığında 0 Ohm vermelidir."},
+{c:"E03",t:"Baca / Fan",d:"Baca gazı aşırı ısınma / Fan hatası.",s:["Baca bağlantısını ve dış uç tıkanıklığını kontrol edin.","Fan 220V besleme ve PWM hız soketini kontrol edin.","Baca NTC sensörünü ölçün."],m:"Baca NTC 25°C'de ~10 kOhm."},
+{c:"E10 / F37",t:"Su Basıncı",d:"Düşük tesisat su basıncı (0.8 bar altı).",s:["Doldurma musluğundan basıncı 1.5 bar yapın.","Genleşme tankı havasını kontrol edin (boşken 0.8-1.0 bar).","Su basınç sensörü deliği tıkanmışsa temizleyin."],m:"Çalışma basıncı 1.2 - 1.8 bar."}
+]},
+"Citius Premix":{
+kws:["24 kW","28 kW"],
+sp:{"24 kW":"5.5-24 kW | Gaz: 2.54 m³/h","28 kW":"6.4-28 kW | Gaz: 2.96 m³/h"},
+pe:"Petek (-) ve Musluk (-) tuşlarına aynı anda 6 sn basılı tutun. Ekranda 'P0' göründüğünde menü açılır.",
+pa:[{c:"P01",n:"Tesisat Tipi",v:"00: Radyatör | 01: Yerden Isıtma"},{c:"P02",n:"Max Isıtma Gücü",v:"%30 - %100"}],
+fl:[{c:"E01",t:"Ateşleme",d:"Ateşleme başarısız.",s:["Gaz giriş basıncı ve valf soketlerini kontrol edin.","Elektrotları ve yoğuşma giderini temizleyin."],m:"Giriş basıncı 21 mbar."}]
+}},
+"DemirDöküm":{
+"Nitromix":{
+kws:["24 kW","28 kW","35 kW"],
+sp:{"24 kW":"5.1-24 kW | Fan: 1450-5400 rpm","28 kW":"6.0-28 kW | Fan: 1500-5900 rpm","35 kW":"7.4-35 kW | Fan: 1550-6400 rpm"},
+pe:"'Mode' tuşuna 7 sn basılı tutun. Ekranda '00' gelince '+' ile '96' (veya '35') ayarlayıp 'Mode' tuşuna basın ('d.00' açılır).",
+pa:[{c:"d.00",n:"Max Kalorifer Gücü",v:"kW cinsinden ayarlanır"},{c:"d.01",n:"Pompa Son Çalışma",v:"1-60 Dk (Fab: 5 Dk)"},{c:"d.17",n:"Kontrol Tipi",v:"0: Gidiş Suyu | 1: Dönüş Suyu"},{c:"d.71",n:"Max Kalorifer Limiti",v:"45°C (Yerden) / 80°C (Radyatör)"}],
+fl:[
+{c:"F28",t:"Ateşleme / Gaz",d:"Başlatma sırasında ateşleme başarısız.",s:["Gaz vanası ve gaz valfi giriş basıncını (21 mbar) kontrol edin.","Gaz valfi step motor soketini kontrol edin.","Ateşleme/iyonizasyon elektrotlarını temizleyin (3-4 mm mesafe).","Yoğuşma sifonunu boşaltıp temizleyin."],m:"Teşhis menüsü d.44 üzerinden iyonizasyon değerini okuyun."},
+{c:"F29",t:"Alev Kaybı",d:"Çalışma esnasında alev söndü.",s:["Baca contalarını kontrol edin (atık gaz temiz havaya karışıyorsa alev söner).","Topraklama hattını ve tam yükte gaz basıncını ölçün."],m:"Dinamik gaz basıncı 17 mbar altına düşmemelidir."},
+{c:"F22",t:"Su Basıncı",d:"Tesisat suyu eksik.",s:["Basıncı 1.5 bar yapın.","Su basınç sensörü tortusunu temizleyin, genleşme tankına 0.8 bar hava basın."],m:"d.05 ekranından dijital basıncı görebilirsiniz."},
+{c:"F75",t:"Pompa / Sensör",d:"Pompa çalıştığında basınç farkı algılanmadı.",s:["Pompa havasını alın ve rotor dönüşünü kontrol edin.","Basınç sensörü altındaki ince su kanalını temizleyin.","Dönüş filtresini temizleyin."],m:"Pompa çalışınca en az 0.1-0.2 bar artış olmalıdır."}
+]},
+"Atromix":{
+kws:["20 kW","24 kW","28 kW"],
+sp:{"20 kW":"5.0-20 kW","24 kW":"6.1-24 kW","28 kW":"7.0-28 kW"},
+pe:"Petek (+) ve (-) tuşlarına 5 sn basılı tutun, şifre '96' girin.",
+pa:[{c:"P01",n:"Max Güç",v:"%0 - %100"},{c:"P04",n:"Yerden Isıtma",v:"0: Kapalı | 1: Açık (45°C)"}],
+fl:[{c:"F01 / F04",t:"Ateşleme",d:"Ateşleme / İyonizasyon hatası.",s:["Gaz valfi ve elektrotları kontrol edin.","Yoğuşma giderini temizleyin."],m:"İyonizasyon > 1.5 µA."}]
+}},
+"Vaillant":{
+"ecoTEC Plus":{
+kws:["24 kW","30 kW","35 kW","48 kW"],
+sp:{"24 kW":"Isıtma: 20 kW | Su: 24 kW","30 kW":"Isıtma: 25 kW | Su: 30 kW","35 kW":"Isıtma: 30 kW | Su: 35 kW","48 kW":"Isıtma: 48 kW | Su: 48 kW"},
+pe:"Menü -> 'Servis Seviyesi' -> Şifre '17' girin -> 'Arıza Teşhis Kodları (d.00 - d.99)' menüsüne girin.",
+pa:[{c:"d.00",n:"Kısmi Yük Kapasitesi",v:"Otomatik veya Manuel kW"},{c:"d.14",n:"Pompa Devri",v:"0: Oto | 1-5: Sabit Kademe"},{c:"d.71",n:"Max Kalorifer Sıcaklığı",v:"30°C - 80°C"}],
+fl:[
+{c:"F.28",t:"Ateşleme",d:"Ateşleme başarısız.",s:["Gaz armatürü ve giriş basıncını kontrol edin.","Elektrot ve ateşleme kablosunu kontrol edin.","Yoğuşma sifonunu temizleyin."],m:"d.44 üzerinden iyonizasyon kontrolü yapın."},
+{c:"F.75",t:"Basınç / Pompa",d:"Basınç artışı algılanmadı.",s:["Su basınç sensörünü söküp siyah diyafram önündeki kireci temizleyin.","Pompa havasını alın ve genleşme tankına 0.8 bar hava basın."],m:"d.05 ekranında 0.1-0.2 bar artış görülmelidir."}
+]}},
+"Bosch":{
+"Condens 2200i W":{
+kws:["20/25 kW","24/25 kW"],
+sp:{"20/25 kW":"Isıtma: 3-20 kW | Su: 25 kW","24/25 kW":"Isıtma: 3-24 kW | Su: 25 kW"},
+pe:"'Menü' (veya Baca+OK) tuşuna 5 sn basılı tutun. Ekranda 'L1' görününce 'OK' basın.",
+pa:[{c:"1.3b",n:"Max Isıtma Gücü",v:"%30 - %100"},{c:"1.3C",n:"Pompa Modu",v:"1: Akıllı | 2: Sürekli"},{c:"2.1A",n:"Max Gidiş Suyu",v:"30°C - 82°C"}],
+fl:[
+{c:"EA (227)",t:"Ateşleme",d:"Alev algılanmadı.",s:["Gaz vanası, iyonizasyon elektrodu ve yoğuşma sifonunu kontrol edin.","Baca geri tepmesini kontrol edin."],m:"İyonizasyon akımı > 1.5 µA."},
+{c:"E9 (224)",t:"Aşırı Isınma",d:"Limit termostat attı.",s:["Dönüş filtresini temizleyin, pompa ve 3 yollu vanayı kontrol edin."],m:"Delta T < 20°C olmalıdır."}
+]}},
+"Baymak":{
+"Duotec Compact":{
+kws:["24 kW","30 kW"],
+sp:{"24 kW":"4.8-24 kW | Gaz: 2.54 m³/h","30 kW":"6.0-30 kW | Gaz: 3.17 m³/h"},
+pe:"Petek (+) ve (-) tuşlarına aynı anda 6 sn basılı tutun ('F01' veya 'P01' açılır).",
+pa:[{c:"F08",n:"Max Kalorifer Gücü",v:"%0 - %100"},{c:"F13",n:"Sıcaklık Aralığı",v:"00: 85°C | 01: 45°C (Yerden)"}],
+fl:[
+{c:"E01",t:"Ateşleme",d:"Başarısız ateşleme.",s:["Prizde faz-nötr yönünü çevirerek deneyin (Baymak faz-nötr hassastır).","Gaz valfi, ateşleme trafosu ve elektrotları kontrol edin."],m:"Nötr-Toprak < 2V olmalıdır."},
+{c:"E02",t:"Aşırı Isınma",d:"Emniyet termostatı attı.",s:["Tesisat filtresini temizleyin, pompa ve 3 yollu vanayı kontrol edin."],m:"Limit termostat 0 Ohm."}
+]}},
+"Alarko":{
+"Super Fit (SUF)":{
+kws:["24 kW","28 kW","35 kW"],
+sp:{"24 kW":"5.5-24 kW | Pirinç Hidroblok","28 kW":"6.2-28 kW | Pirinç Hidroblok","35 kW":"7.5-35 kW | Pirinç Hidroblok"},
+pe:"Stand-by konumunda 'Mode' ve 'Reset' tuşlarına 5 sn basılı tutun. Şifre '96' veya '12' girin.",
+pa:[{c:"P01",n:"Max Kapasite",v:"%30 - %100"},{c:"P03",n:"Isıtma Modu",v:"0: Radyatör (80°C) | 1: Yerden (45°C)"}],
+fl:[
+{c:"E01",t:"Ateşleme",d:"Alev oluşmadı.",s:["Gaz valfi, giriş basıncı ve elektrotları kontrol edin.","Yoğuşma sifonunu temizleyin."],m:"Giriş basıncı 21 mbar."},
+{c:"E02",t:"Aşırı Isınma",d:"Limit termostat hatası.",s:["Dönüş filtresini temizleyin, pompa ve 3 yollu vanayı kontrol edin."],m:"Limit termostat 0 Ohm."}
+]}},
+"Buderus":{
+"Logamax Plus GB062 / GB122i":{
+kws:["24 kW","30 kW"],
+sp:{"24 kW":"3.0-24 kW | Al-Si Eşanjör","30 kW":"3.4-30 kW | Al-Si Eşanjör"},
+pe:"'Menü' (veya ▲+▼) tuşuna 5 sn basılı tutun. 'L1' görününce 'OK' basın.",
+pa:[{c:"1.3b",n:"Max Isıtma Gücü",v:"%30 - %100"},{c:"2.1A",n:"Max Gidiş Suyu",v:"30°C - 82°C"}],
+fl:[{c:"6A (227)",t:"Ateşleme",d:"Alev algılanmadı.",s:["Gaz vanası, yoğuşma gideri ve iyonizasyon elektrodunu kontrol edin.","Alüminyum-silisyum eşanjör içini temizleyin."],m:"İyonizasyon > 1.5 µA."}]
+}}
+};
+let custs=JSON.parse(localStorage.getItem('oz_c_v2'))||[];
+let cFaults=JSON.parse(localStorage.getItem('oz_f_v2'))||{};
+window.onload=function(){initD('f');initD('p');initMD();renC();updSt()};
+function swTab(t,el){
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.nav-b').forEach(x=>x.classList.remove('active'));
+document.getElementById('t-'+t).classList.add('active');
+el.classList.add('active');
+if(t==='yedek')updSt();
+}
+function initD(p){
+const b=document.getElementById(p+'-b');b.innerHTML='';
+Object.keys(DB).forEach(k=>b.innerHTML+=<option value="${k}">${k}</option>);
+updM(p);
+}
+function updM(p){
+const b=document.getElementById(p+'-b').value,m=document.getElementById(p+'-m');m.innerHTML='';
+Object.keys(DB[b]).forEach(k=>m.innerHTML+=<option value="${k}">${k}</option>);
+updK(p);
+}
+function updK(p){
+const b=document.getElementById(p+'-b').value,m=document.getElementById(p+'-m').value,k=document.getElementById(p+'-k');k.innerHTML='';
+DB[b][m].kws.forEach(x=>k.innerHTML+=<option value="${x}">${x}</option>);
+if(p==='f')renF();if(p==='p')renP();
+}
+function renF(){
+const b=document.getElementById('f-b').value,m=document.getElementById('f-m').value,k=document.getElementById('f-k').value;
+const q=document.getElementById('f-q').value.toLowerCase().trim();
+const d=DB[b][m];
+document.getElementById('f-spec').innerHTML=<strong>${b} ${m} (${k}):</strong> ${d.sp[k]||''};
+const list=[...(cFaults[b+'|'+m]||[]),...d.fl].filter(x=>x.c.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)||x.s.some(y=>y.toLowerCase().includes(q)));
+const res=document.getElementById('f-res');res.innerHTML='';
+if(!list.length){res.innerHTML='Sonuç bulunamadı. Sağ üstten yeni çözüm ekleyebilirsiniz.';return;}
+list.forEach(x=>{
+res.innerHTML+=<div class="f-item"><div class="f-top"><div class="f-code">⚠️ ${x.c}</div><span class="f-tag">${x.t||'Arıza'}</span></div><div class="f-desc">${x.d}</div><div class="sol-box"><div class="sol-t">✅ Kontrol & Çözüm Adımları:</div><ol class="sol-steps">${x.s.map(i=>${i}).join('')}</ol>${x.m?🔧 ${x.m}:''}</div></div>;
+});
+}
+function openCF(){
+const b=document.getElementById('f-b').value,m=document.getElementById('f-m').value;
+document.getElementById('cf-dev').innerHTML=Cihaz: <strong>${b} — ${m}</strong>;
+['cf-c','cf-d','cf-s','cf-m'].forEach(i=>document.getElementById(i).value='');
+document.getElementById('mod-f').classList.add('open');
+}
+function savCF(){
+const b=document.getElementById('f-b').value,m=document.getElementById('f-m').value;
+const c=document.getElementById('cf-c').value.trim(),t=document.getElementById('cf-t').value,d=document.getElementById('cf-d').value.trim(),sr=document.getElementById('cf-s').value.trim(),ms=document.getElementById('cf-m').value.trim();
+if(!c||!d||!sr){alert('Kod, tanım ve çözüm adımı girin.');return;}
+const key=b+'|'+m;if(!cFaults[key])cFaults[key]=[];
+cFaults[key].unshift({c,t,d,s:sr.split('\n').filter(x=>x.trim()),m:ms});
+localStorage.setItem('oz_f_v2',JSON.stringify(cFaults));
+clsM('mod-f');renF();
+}
+function renP(){
+const b=document.getElementById('p-b').value,m=document.getElementById('p-m').value,k=document.getElementById('p-k').value;
+const d=DB[b][m];
+document.getElementById('p-guide').innerHTML=<h4>🔑 ${b} ${m} (${k}) — Servis Menüsü Girişi</h4><p>${d.pe}</p><p style="margin-top:6px;color:#fbbf24;font-size:12px"><strong>Teknik Veri:</strong> ${d.sp[k]||''}</p>;
+document.getElementById('p-tbl').innerHTML=<table><thead><tr><th>Kod</th><th>Parametre</th><th>Değer</th></tr></thead><tbody>${d.pa.map(x=>${x.c}${x.n}${x.v}).join('')}</tbody></table>;
+}
+function initMD(){const b=document.getElementById('mc-b');b.innerHTML='';Object.keys(DB).forEach(k=>b.innerHTML+=<option value="${k}">${k}</option>);updMM()}
+function updMM(){const b=document.getElementById('mc-b').value,m=document.getElementById('mc-m');m.innerHTML='';Object.keys(DB[b]).forEach(k=>m.innerHTML+=<option value="${k}">${k}</option>);updMK()}
+function updMK(){const b=document.getElementById('mc-b').value,m=document.getElementById('mc-m').value,k=document.getElementById('mc-k');k.innerHTML='';DB[b][m].kws.forEach(x=>k.innerHTML+=<option value="${x}">${x}</option>)}
+function openNC(){['mc-n','mc-p','mc-a','mc-pr','mc-no'].forEach(i=>document.getElementById(i).value='');document.getElementById('mod-c').classList.add('open')}
+function openNJ(id){const c=custs.find(x=>x.id===id);if(!c)return;document.getElementById('mj-id').value=id;document.getElementById('mj-tit').innerText=c.n+' — Yeni İşlem';document.getElementById('mj-dt').value=new Date().toISOString().split('T')[0];document.getElementById('mj-pr').value='';document.getElementById('mj-no').value='';document.getElementById('mod-j').classList.add('open')}
+function clsM(id){document.getElementById(id).classList.remove('open')}
+function savNC(){
+const n=document.getElementById('mc-n').value.trim(),p=document.getElementById('mc-p').value.trim();
+if(!n||!p){alert('Ad Soyad ve Telefon zorunludur.');return;}
+custs.unshift({id:Date.now().toString(),n,p,a:document.getElementById('mc-a').value.trim(),b:document.getElementById('mc-b').value,m:document.getElementById('mc-m').value,k:document.getElementById('mc-k').value,jobs:[{id:(Date.now()+1).toString(),dt:new Date().toISOString().split('T')[0],ty:document.getElementById('mc-ty').value,pr:parseFloat(document.getElementById('mc-pr').value)||0,no:document.getElementById('mc-no').value.trim()||'Servis işlemi yapıldı.'}]});
+savSt();clsM('mod-c');renC();
+}
+function savNJ(){
+const c=custs.find(x=>x.id===document.getElementById('mj-id').value);if(!c)return;
+c.jobs.unshift({id:Date.now().toString(),dt:document.getElementById('mj-dt').value||new Date().toISOString().split('T')[0],ty:document.getElementById('mj-ty').value,pr:parseFloat(document.getElementById('mj-pr').value)||0,no:document.getElementById('mj-no').value.trim()||'Servis işlemi tamamlandı.'});
+savSt();clsM('mod-j');renC();
+}
+function delC(id){if(confirm('Müşteri silinsin mi?')){custs=custs.filter(x=>x.id!==id);savSt();renC()}}
+function renC(){
+const q=document.getElementById('c-q').value.toLowerCase().trim(),el=document.getElementById('c-list');el.innerHTML='';
+const list=custs.filter(c=>c.n.toLowerCase().includes(q)||c.p.includes(q)||c.b.toLowerCase().includes(q));
+if(!list.length){el.innerHTML='Kayıtlı müşteri yok.';return;}
+list.forEach(c=>{
+const jh=c.jobs.map(j=><div class="h-item"><div><strong>${j.dt} — ${j.ty}</strong><br><span style="color:var(--mut)">${j.no}</span><br><strong style="color:var(--suc)">${j.pr.toLocaleString('tr-TR')} ₺</strong></div><button class="btn btn-i btn-sm" onclick="genPDF('${c.id}','${j.id}')">📄 PDF</button></div>).join('');
+el.innerHTML+=<div class="c-card"><div class="c-top"><div><div style="font-size:16px;font-weight:700">${c.n}</div><div style="font-size:12px;color:var(--pri);font-weight:600">🔥 ${c.b} ${c.m} (${c.k})</div></div><a href="tel:${c.p}" class="btn btn-o btn-sm">📞 Ara</a></div><div style="font-size:12px;color:var(--mut);margin-bottom:8px">📱 ${c.p} ${c.a?'| 📍 '+c.a:''}</div><div style="display:flex;gap:6px"><button class="btn btn-p btn-sm" onclick="openNJ('${c.id}')">+ Sonraki İş Ekle</button><button class="btn btn-d btn-sm" onclick="delC('${c.id}')">Sil</button></div>${jh}</div>;
+});
+}
+function genPDF(cid,jid){
+const c=custs.find(x=>x.id===cid);if(!c)return;const j=c.jobs.find(x=>x.id===jid);if(!j)return;
+document.getElementById('print-area').innerHTML=<div class="pdf-h"><div><div style="font-size:21px;font-weight:800">ÖZ ISITMA SİSTEMLERİ</div><div style="color:#ff7a00;font-weight:700;font-size:13px">Kombi Bakım, Arıza & Servis Formu</div></div><div style="text-align:right;font-size:12.5px"><strong>Yetkili: İhsan Öz</strong><br>Tel: 0505 944 0442<br>Tarih: ${j.dt}</div></div><div class="pdf-b"><h4 style="margin-bottom:6px;border-bottom:1px solid #eee;padding-bottom:4px">MÜŞTERİ & CİHAZ</h4><div class="pdf-r"><span><strong>Müşteri:</strong></span><span>${c.n}</span></div><div class="pdf-r"><span><strong>Telefon:</strong></span><span>${c.p}</span></div><div class="pdf-r"><span><strong>Adres:</strong></span><span>${c.a||'-'}</span></div><div class="pdf-r"><span><strong>Cihaz:</strong></span><span>${c.b} ${c.m} (${c.k})</span></div></div><div class="pdf-b"><h4 style="margin-bottom:6px;border-bottom:1px solid #eee;padding-bottom:4px">İŞLEM DETAYI</h4><div class="pdf-r"><span><strong>İşlem:</strong></span><span>${j.ty}</span></div><div style="margin-top:8px;font-size:13px"><strong>Açıklama:</strong><br><p style="margin-top:4px">${j.no}</p></div><div class="pdf-tot">TOPLAM: ${j.pr.toLocaleString('tr-TR')} TL</div></div><div style="font-size:11px;color:#555">* Bizi tercih ettiğiniz için teşekkür ederiz. — <strong>Öz Isıtma Sistemleri</strong></div><div class="pdf-f"><div><strong>Servis Yetkilisi</strong><br>İhsan Öz<br><br>(İmza / Kaşe)</div><div><strong>Müşteri Onayı</strong><br>${c.n}<br><br>(İmza)</div></div>;
+setTimeout(()=>window.print(),200);
+}
+function savSt(){localStorage.setItem('oz_c_v2',JSON.stringify(custs));updSt()}
+function updSt(){document.getElementById('st-c').innerText=custs.length;let t=0;custs.forEach(c=>c.jobs.forEach(j=>t+=(j.pr||0)));document.getElementById('st-t').innerText=t.toLocaleString('tr-TR')+' ₺'}
+function expB(){const a=document.createElement('a');a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({custs,cFaults},null,2));a.download=Oz_Isitma_Yedek_${new Date().toISOString().split('T')[0]}.json;document.body.appendChild(a);a.click();a.remove()}
+function impB(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.custs){custs=d.custs;cFaults=d.cFaults||{};localStorage.setItem('oz_f_v2',JSON.stringify(cFaults));savSt();renC();renF();alert('Yedek yüklendi!')}}catch(err){alert('Hata: '+err.message)}};r.readAsText(f)}
